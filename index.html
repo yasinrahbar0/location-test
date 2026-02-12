@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Location Test</title>
+</head>
+<body>
+  <h2>برای تست اجازه لوکیشن بده</h2>
+  <button onclick="getLocation()">دریافت موقعیت</button>
+  <p id="output"></p>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            document.getElementById("output").innerHTML =
+              "Latitude: " + lat + "<br>Longitude: " + lon +
+              "<br><a target='_blank' href='https://www.google.com/maps?q=" + lat + "," + lon + "'>باز کردن در نقشه</a>";
+          },
+          function() {
+            document.getElementById("output").innerHTML = "اجازه داده نشد.";
+          }
+        );
+      }
+    }
+  </script>
+</body>
+</html>
